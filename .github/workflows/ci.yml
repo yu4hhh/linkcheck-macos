@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test, render previews and verify the archived universal app
+        run: make verify-release
+      - name: Upload native UI previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: LinkCheck-previews
+          path: docs/screenshots/*.png
+          if-no-files-found: error
