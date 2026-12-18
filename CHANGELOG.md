@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 — Unreleased (local macOS acceptance passed)
+## 0.3.0 — 2026-12-18 (local macOS acceptance passed)
 
 - **Built-in node switching for Clash Verge Rev**: the 「换节点」 button no longer depends on files outside the app. It now uses a native Swift engine that checks the current exit, scans every node of the policy group with isolated mihomo cores, speed-tests clean nodes, switches, verifies, and persists the choice (backing up `profiles.yaml` to `profiles.yaml.linkcheck.bak` first).
 - **Custom command mode** for other proxy clients: run any shell command, summarize its output in the panel, and save the full log to `~/Library/Application Support/LinkCheck/last-fix.log`.

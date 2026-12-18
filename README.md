@@ -7,7 +7,9 @@ macOS 菜单栏网络诊断工具。当一个 AI 网站打不开时，先看是�
 | 版本 | 交付状态 | 换节点方式 |
 | --- | --- | --- |
 | 0.2.0 | 之前已在 Apple Silicon 上构建并实测；当前仓库不包含旧版 ZIP | 调用本机另行安装的 `ClashNodeTools/run.sh`，不是独立分发的修复器 |
-| 0.3.0 | 未发布；本机 macOS 验收已通过，真实登录项、通知和 Clash 重启流程仍需单独验证；尚无经过验证的通用安装包 | 内置 Clash Verge Rev 修复器，也可选择自定义命令或关闭 |
+| 0.3.0 | [已发布](https://github.com/yu4hhh/linkcheck-macos/releases/tag/v0.3.0)；本机 macOS 验收已通过，真实登录项、通知和 Clash 重启流程仍需单独验证 | 内置 Clash Verge Rev 修复器，也可选择自定义命令或关闭 |
+
+下载最新版 [LinkCheck-macOS-universal.zip](https://github.com/yu4hhh/linkcheck-macos/releases/download/v0.3.0/LinkCheck-macOS-universal.zip)，解压后把「链路.app」拖到「应用程序」。应用没有 Dock 主窗口，打开后点击菜单栏图标。仅需监测时不用安装 Clash。构建使用临时签名，未经 Apple 公证；请仅安装可信来源的包。如果不能确认来源，请从源码构建，不要关闭系统安全保护。
 
 使用你已有的 0.2 压缩包：解压，把「链路.app」拖到「应用程序」，打开后点击菜单栏图标。应用没有 Dock 主窗口。仅需监测时不用安装 Clash。构建使用临时签名，未经 Apple 公证；请仅安装可信来源的包。如果不能确认来源，请从源码构建，不要关闭系统安全保护。
 
@@ -45,7 +47,7 @@ GitHub [CI](.github/workflows/ci.yml) 使用同一验收目标。[发布工作�
 
 LinkCheck is a native macOS menu bar tool that distinguishes an unreachable network from a responding but restricted AI endpoint. It probes Apple and Cloudflare as internet controls and the public entry points of ChatGPT, Claude, Gemini and Antigravity. An unauthenticated 401 can confirm that the Antigravity backend responds. A NotebookLM redirect can suggest a regional restriction, but neither test establishes account eligibility or signed-in functionality.
 
-**Release status:** 0.2.0 was built and tested on Apple Silicon, but its old ZIP is not included in this source repository. If you already have `LinkCheck-macOS-arm64.zip`, unzip it, move `链路.app` to Applications and use its menu bar icon. Monitoring needs no proxy client; this older version’s switch button requires a separately installed local script. **0.3.0 is unreleased source. Its local macOS acceptance build has passed, while live login-item, notification and Clash restart flows still need separate validation.** Builds are ad-hoc signed, not notarized.
+**Release status:** 0.3.0 is available as [LinkCheck-macOS-universal.zip](https://github.com/yu4hhh/linkcheck-macos/releases/download/v0.3.0/LinkCheck-macOS-universal.zip). Its local macOS acceptance build has passed, while live login-item, notification and Clash restart flows still need separate validation. Builds are ad-hoc signed, not notarized. 0.2.0 was built and tested on Apple Silicon, but its old ZIP is not included in this source repository. If you already have `LinkCheck-macOS-arm64.zip`, unzip it, move `链路.app` to Applications and use its menu bar icon. Monitoring needs no proxy client; this older version’s switch button requires a separately installed local script.
 
 The 0.3 source adds Chinese/English settings, configurable checks, launch at login, opt-in degradation alerts, browser shortcuts, diagnostics, and three node-switch modes: built-in Clash Verge Rev, a trusted custom shell command, or off. Periodic monitoring never switches nodes. Clicking the action can run multiple local test cores, download speed-test data, change the active proxy and briefly interrupt connections. The native fixer requests a normal quit, backs up `profiles.yaml` before writing and checks the choice again after restart. Inspect the latest local log and the actual selection if verification fails. Do not post proxy profiles, backups or unredacted logs in public issues.
 
